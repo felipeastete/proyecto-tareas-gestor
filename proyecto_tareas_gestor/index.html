@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Tareas</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+<header>
+    <h1>📋 Gestor de Tareas</h1>
+    <img src="assets/img/logo.png" alt="logo">
+</header>
+
+<main>
+
+    <!-- FORMULARIO -->
+    <section class="formulario">
+        <form id="formulario">
+
+            <label>Descripción:</label>
+            <textarea id="descripcion" required></textarea>
+
+            <label>Prioridad:</label>
+            <select id="prioridad" required>
+                <option value="">Seleccionar...</option>
+                <option value="alta">Alta</option>
+                <option value="media">Media</option>
+                <option value="baja">Baja</option>
+            </select>
+
+            <label>Fecha límite:</label>
+            <input type="date" id="fecha" required>
+
+            <button type="submit">Agregar Tarea</button>
+
+        </form>
+    </section>
+
+    <!-- KANBAN -->
+    <section class="kanban">
+
+        <div class="columna" id="todo">
+            <h3>Pendientes <span class="contador">0</span></h3>
+            <div class="tareas-container"></div>
+        </div>
+
+        <div class="columna" id="doing">
+            <h3>En Progreso <span class="contador">0</span></h3>
+            <div class="tareas-container"></div>
+        </div>
+
+        <div class="columna" id="done">
+            <h3>Completadas <span class="contador">0</span></h3>
+            <div class="tareas-container"></div>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>2026 Gestor de Tareas</p>
+</footer>
+
+<script src="assets/js/script.js"></script>
+
+</body>
+</html>

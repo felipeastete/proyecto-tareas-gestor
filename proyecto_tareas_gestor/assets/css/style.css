@@ -1,0 +1,158 @@
+:root {
+
+    --color-primario: #2563eb;
+    --color-secundario: #7c3aed;
+    --color-terciario: #10b981;
+
+    --color-pendiente: #3b82f6;
+    --color-progreso: #f59e0b;
+    --color-completado: #10b981;
+
+    --prioridad-alta: #ef4444;
+    --prioridad-media: #f59e0b;
+    --prioridad-baja: #10b981;
+
+    --fuente-principal: 'Segoe UI', system-ui, sans-serif;
+    --tamano-base: 16px;
+
+    --espacio-xs: 0.5rem;
+    --espacio-sm: 1rem;
+    --espacio-md: 1.5rem;
+    --espacio-lg: 2rem;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    font-family: var(--fuente-principal);
+    background: #f3f4f6;
+}
+
+/* HEADER / FOOTER */
+header, footer {
+    background: white;
+    padding: var(--espacio-sm);
+    text-align: center;
+}
+
+/* FORMULARIO */
+.formulario {
+    margin: var(--espacio-md);
+    padding: var(--espacio-md);
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.formulario form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-sm);
+}
+
+.formulario input,
+.formulario textarea,
+.formulario select {
+    padding: var(--espacio-xs);
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.formulario button {
+    background: var(--color-primario);
+    color: white;
+    padding: var(--espacio-xs);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.formulario button:hover {
+    background: #1d4ed8;
+}
+
+/* KANBAN */
+.kanban {
+    display: flex;
+    gap: var(--espacio-md);
+    padding: var(--espacio-md);
+}
+
+/* COLUMNAS */
+.columna {
+    flex: 1;
+    background: white;
+    border-radius: 10px;
+    padding: var(--espacio-sm);
+    display: flex;
+    flex-direction: column;
+}
+
+#todo { border: 2px solid var(--color-pendiente); }
+#doing { border: 2px solid var(--color-progreso); }
+#done { border: 2px solid var(--color-completado); }
+
+/* TARJETAS */
+.tarea {
+    background: #f9fafb;
+    padding: var(--espacio-sm);
+    border-radius: 8px;
+    margin-bottom: var(--espacio-sm);
+    animation: fadeIn 0.3s;
+}
+
+/* COLOR POR ESTADO */
+#todo .tarea { border-left: 6px solid var(--color-pendiente); }
+#doing .tarea { border-left: 6px solid var(--color-progreso); }
+#done .tarea { border-left: 6px solid var(--color-completado); }
+
+/* PRIORIDAD */
+.tarea.alta { border-right: 6px solid var(--prioridad-alta); }
+.tarea.media { border-right: 6px solid var(--prioridad-media); }
+.tarea.baja { border-right: 6px solid var(--prioridad-baja); }
+
+/* BOTONES */
+.botones {
+    display: flex;
+    gap: 5px;
+    margin-top: 8px;
+}
+
+.botones button {
+    flex: 1;
+    padding: 6px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.botones button:nth-child(1) {
+    background: var(--color-secundario);
+    color: white;
+}
+
+.botones button:nth-child(2) {
+    background: var(--color-terciario);
+    color: white;
+}
+
+.botones button:nth-child(3) {
+    background: #ef4444;
+    color: white;
+}
+
+.botones button:hover {
+    transform: scale(1.05);
+}
+
+/* ANIMACIÓN */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+}

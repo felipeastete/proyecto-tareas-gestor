@@ -1,0 +1,17 @@
+@media (max-width: 768px) {
+    .kanban {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .formulario {
+        margin: var(--espacio-sm);
+    }
+}
+
+@media (max-width: 360px) {
+    body {
+        font-size: 14px;
+    }
+}
